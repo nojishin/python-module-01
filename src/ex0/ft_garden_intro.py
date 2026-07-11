@@ -7,3 +7,5 @@ def welcome_print() -> None:
     print(f"Height: {height}cm")
     print(f"Age: {age} days")
     
+if __name__ == '__main__':
+    welcome_print()
