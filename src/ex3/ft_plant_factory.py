@@ -1,9 +1,15 @@
-
 class Plant:
-    name: str
-    height: float
-    age_days: int
-    growth_rate: float
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age_days: int,
+        growth_rate: float,
+    ) -> None:
+        self.name = name
+        self.height = height
+        self.age_days = age_days
+        self.growth_rate = growth_rate
 
     def show(self) -> None:
         print(
@@ -20,25 +26,19 @@ class Plant:
 
 
 def main() -> None:
-    print("=== Garden Plant Growth ===")
+    print("=== Plant Factory Output ===")
 
-    rose = Plant()
-    rose.name = "Rose"
-    rose.height = 25.0
-    rose.age_days = 30
-    rose.growth_rate = 0.8
-    rose.show()
+    plants = [
+        Plant("Rose", 25.0, 30, 0.8),
+        Plant("Oak", 200.0, 365, 0.2),
+        Plant("Cactus", 5.0, 90, 0.1),
+        Plant("Sunflower", 80.0, 45, 2.0),
+        Plant("Fern", 15.0, 120, 0.5),
+    ]
 
-    start_height = rose.height
-
-    for day in range(1, 8):
-        print(f"=== Day {day} ===")
-        rose.grow()
-        rose.age()
-        rose.show()
-
-    growth = rose.height - start_height
-    print(f"Growth this week: {round(growth, 1)}cm")
+    for plant in plants:
+        print("Created: ", end="")
+        plant.show()
 
 
 if __name__ == "__main__":
