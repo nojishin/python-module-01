@@ -71,25 +71,71 @@ class Plant:
         self._age_days += 1
 
 
+class Flower(Plant):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age_days: int,
+        growth_rate: float,
+        color: str,
+    ) -> None:
+        super().__init__(name, height, age_days, growth_rate)
+        self._color = color
+        self._is_blooming = False
+
+    def bloom(self) -> None:
+        self._is_blooming = True
+
+    def show(self) -> None:
+        super().show()
+        print(f"Color: {self._color}")
+        if self._is_blooming:
+            print(f"{self._name} is blooming beautifully!")
+        else:
+            print(f"{self._name} has not bloomed yet")
+
+
+class Tree(Plant):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age_days: int,
+        growth_rate: float,
+        trunk_diameter: float,
+    ) -> None:
+        super().__init__(name, height, age_days, growth_rate)
+        self._trunk_diameter = trunk_diameter
+
+    def show(self) -> None:
+        super().show()
+        print(f"Trunk diameter: {self._trunk_diameter:.1f}cm")
+
+    def produce_shade(self) -> None:
+        print(
+            f"Tree {self._name} now produces a shade of {self._height:.1f}cm "
+            f"long and {self._trunk_diameter:.1f}cm wide.",
+        )
+
+
 def main() -> None:
-    print("=== Garden Security System ===")
+    print("=== Garden Plant Types ===")
 
-    rose = Plant("Rose", 15.0, 10, 0.8)
-
-    print("Plant created: ", end="")
+    print("=== Flower")
+    rose = Flower("Rose", 15.0, 10, 0.8, "red")
     rose.show()
-    print()
-
-    rose.set_height(25)
-    rose.set_age(30)
-    print()
-
-    rose.set_height(-4.2)
-    rose.set_age(-42)
-    print()
-
-    print("Current state: ", end="")
+    print("[asking the rose to bloom]")
+    rose.bloom()
     rose.show()
+
+    print()
+
+    print("=== Tree")
+    oak = Tree("Oak", 200.0, 365, 0.2, 5.0)
+    oak.show()
+    print("[asking the oak to produce shade]")
+    oak.produce_shade()
 
 
 if __name__ == "__main__":
