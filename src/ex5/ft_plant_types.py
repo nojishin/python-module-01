@@ -119,6 +119,33 @@ class Tree(Plant):
         )
 
 
+class Vegetable(Plant):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age_days: int,
+        growth_rate: float,
+        harvest_season: str,
+    ) -> None:
+        super().__init__(name, height, age_days, growth_rate)
+        self._harvest_season = harvest_season
+        self._nutritional_value = 0.0
+
+    def show(self) -> None:
+        super().show()
+        print(f"Harvest season: {self._harvest_season}")
+        print(f"Nutritional value: {round(self._nutritional_value)}")
+
+    def grow(self) -> None:
+        super().grow()
+        self._nutritional_value += 0.5
+
+    def age(self) -> None:
+        super().age()
+        self._nutritional_value += 0.5
+
+
 def main() -> None:
     print("=== Garden Plant Types ===")
 
@@ -136,6 +163,17 @@ def main() -> None:
     oak.show()
     print("[asking the oak to produce shade]")
     oak.produce_shade()
+
+    print()
+
+    print("=== Vegetable")
+    tomato = Vegetable("Tomato", 5.0, 10, 2.1, "April")
+    tomato.show()
+    print("[make tomato grow and age for 20 days]")
+    for _ in range(20):
+        tomato.grow()
+        tomato.age()
+    tomato.show()
 
 
 if __name__ == "__main__":
