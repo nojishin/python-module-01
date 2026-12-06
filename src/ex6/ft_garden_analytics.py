@@ -70,8 +70,8 @@ class Plant:
     def grow(self) -> None:
         self._height += self._growth_rate
 
-    def age(self) -> None:
-        self._age_days += 1
+    def age(self, days: int = 1) -> None:
+        self._age_days += days
 
     @staticmethod
     def is_older_than_a_year(age_days: int) -> bool:
@@ -152,9 +152,32 @@ class Vegetable(Plant):
         super().grow()
         self._nutritional_value += 0.5
 
-    def age(self) -> None:
-        super().age()
+    def age(self, days: int = 1) -> None:
+        super().age(days)
         self._nutritional_value += 0.5
+
+
+class Seed(Flower):
+    def __init__(  # noqa: PLR0913 Flower args plus the seed count
+        self,
+        name: str,
+        height: float,
+        age_days: int,
+        growth_rate: float,
+        color: str,
+        seed_count: int,
+    ) -> None:
+        super().__init__(name, height, age_days, growth_rate, color)
+        self._seed_count = seed_count
+        self._seeds = 0
+
+    def bloom(self) -> None:
+        super().bloom()
+        self._seeds = self._seed_count
+
+    def show(self) -> None:
+        super().show()
+        print(f"Seeds: {self._seeds}")
 
 
 def main() -> None:
@@ -193,6 +216,17 @@ def main() -> None:
         tomato.grow()
         tomato.age()
     tomato.show()
+
+    print()
+
+    print("=== Seed")
+    sunflower = Seed("Sunflower", 80.0, 45, 20.0, "yellow", 42)
+    sunflower.show()
+    print("[make sunflower grow, age and bloom]")
+    sunflower.grow()
+    sunflower.age(20)
+    sunflower.bloom()
+    sunflower.show()
 
     print()
 
