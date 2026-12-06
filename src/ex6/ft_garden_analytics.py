@@ -1,3 +1,6 @@
+DAYS_PER_YEAR = 365
+
+
 class Plant:
     def __init__(
         self,
@@ -69,6 +72,14 @@ class Plant:
 
     def age(self) -> None:
         self._age_days += 1
+
+    @staticmethod
+    def is_older_than_a_year(age_days: int) -> bool:
+        return age_days > DAYS_PER_YEAR
+
+    @classmethod
+    def create_anonymous(cls) -> "Plant":
+        return cls("Unknown plant", 0.0, 0, 0.0)
 
 
 class Flower(Plant):
@@ -147,7 +158,15 @@ class Vegetable(Plant):
 
 
 def main() -> None:
-    print("=== Garden Plant Types ===")
+    print("=== Garden statistics ===")
+
+    print("=== Check year-old")
+    print(f"Is 30 days more than a year? -> {Plant.is_older_than_a_year(30)}")
+    print(
+        f"Is 400 days more than a year? -> {Plant.is_older_than_a_year(400)}",
+    )
+
+    print()
 
     print("=== Flower")
     rose = Flower("Rose", 15.0, 10, 0.8, "red")
@@ -174,6 +193,12 @@ def main() -> None:
         tomato.grow()
         tomato.age()
     tomato.show()
+
+    print()
+
+    print("=== Anonymous")
+    anonymous = Plant.create_anonymous()
+    anonymous.show()
 
 
 if __name__ == "__main__":
