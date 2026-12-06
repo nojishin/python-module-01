@@ -43,7 +43,7 @@ class Plant:
         if self._is_valid_growth_rate(growth_rate):
             self._growth_rate = growth_rate
 
-        self._stats = Plant._Stats()
+        self._stats = self._Stats()
 
     def _is_valid_height(self, height: float) -> bool:
         if height < 0:
@@ -137,6 +137,20 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+    class _Stats(Plant._Stats):  # noqa: SLF001  # subclass extends it
+        def __init__(self) -> None:
+            super().__init__()
+            self._shade_calls = 0
+
+        def record_shade(self) -> None:
+            self._shade_calls += 1
+
+        def display(self) -> None:
+            super().display()
+            print(f"{self._shade_calls} shade")
+
+    _stats: "Tree._Stats"
+
     def __init__(
         self,
         name: str,
@@ -157,6 +171,7 @@ class Tree(Plant):
             f"Tree {self._name} now produces a shade of {self._height:.1f}cm "
             f"long and {self._trunk_diameter:.1f}cm wide.",
         )
+        self._stats.record_shade()
 
 
 class Vegetable(Plant):
@@ -221,7 +236,7 @@ def main() -> None:
     print()
 
     print("=== Flower")
-    rose = Flower("Rose", 15.0, 10, 0.8, "red")
+    rose = Flower("Rose", 15.0, 10, 8.0, "red")
     rose.show()
     print("[statistics for Rose]")
     rose.show_stats()
@@ -237,6 +252,8 @@ def main() -> None:
     print("=== Tree")
     oak = Tree("Oak", 200.0, 365, 0.2, 5.0)
     oak.show()
+    print("[statistics for Oak]")
+    oak.show_stats()
     print("[asking the oak to produce shade]")
     oak.produce_shade()
     print("[statistics for Oak]")
@@ -245,7 +262,7 @@ def main() -> None:
     print()
 
     print("=== Seed")
-    sunflower = Seed("Sunflower", 80.0, 45, 20.0, "yellow", 42)
+    sunflower = Seed("Sunflower", 80.0, 45, 30.0, "yellow", 42)
     sunflower.show()
     print("[make sunflower grow, age and bloom]")
     sunflower.grow()
