@@ -2,6 +2,27 @@ DAYS_PER_YEAR = 365
 
 
 class Plant:
+    class _Stats:
+        def __init__(self) -> None:
+            self._grow_calls = 0
+            self._age_calls = 0
+            self._show_calls = 0
+
+        def record_grow(self) -> None:
+            self._grow_calls += 1
+
+        def record_age(self) -> None:
+            self._age_calls += 1
+
+        def record_show(self) -> None:
+            self._show_calls += 1
+
+        def display(self) -> None:
+            print(
+                f"Stats: {self._grow_calls} grow, "
+                f"{self._age_calls} age, {self._show_calls} show",
+            )
+
     def __init__(
         self,
         name: str,
@@ -21,6 +42,8 @@ class Plant:
             self._age_days = age_days
         if self._is_valid_growth_rate(growth_rate):
             self._growth_rate = growth_rate
+
+        self._stats = Plant._Stats()
 
     def _is_valid_height(self, height: float) -> bool:
         if height < 0:
@@ -66,12 +89,15 @@ class Plant:
             f"{self._age_days} days old",
             sep="",
         )
+        self._stats.record_show()
 
     def grow(self) -> None:
         self._height += self._growth_rate
+        self._stats.record_grow()
 
     def age(self, days: int = 1) -> None:
         self._age_days += days
+        self._stats.record_age()
 
     @staticmethod
     def is_older_than_a_year(age_days: int) -> bool:
@@ -80,6 +106,9 @@ class Plant:
     @classmethod
     def create_anonymous(cls) -> "Plant":
         return cls("Unknown plant", 0.0, 0, 0.0)
+
+    def show_stats(self) -> None:
+        self._stats.display()
 
 
 class Flower(Plant):
@@ -158,7 +187,7 @@ class Vegetable(Plant):
 
 
 class Seed(Flower):
-    def __init__(  # noqa: PLR0913 Flower args plus the seed count
+    def __init__(  # noqa: PLR0913 - Flower args plus the seed count
         self,
         name: str,
         height: float,
@@ -194,9 +223,14 @@ def main() -> None:
     print("=== Flower")
     rose = Flower("Rose", 15.0, 10, 0.8, "red")
     rose.show()
-    print("[asking the rose to bloom]")
+    print("[statistics for Rose]")
+    rose.show_stats()
+    print("[asking the rose to grow and bloom]")
+    rose.grow()
     rose.bloom()
     rose.show()
+    print("[statistics for Rose]")
+    rose.show_stats()
 
     print()
 
@@ -205,17 +239,8 @@ def main() -> None:
     oak.show()
     print("[asking the oak to produce shade]")
     oak.produce_shade()
-
-    print()
-
-    print("=== Vegetable")
-    tomato = Vegetable("Tomato", 5.0, 10, 2.1, "April")
-    tomato.show()
-    print("[make tomato grow and age for 20 days]")
-    for _ in range(20):
-        tomato.grow()
-        tomato.age()
-    tomato.show()
+    print("[statistics for Oak]")
+    oak.show_stats()
 
     print()
 
@@ -227,12 +252,16 @@ def main() -> None:
     sunflower.age(20)
     sunflower.bloom()
     sunflower.show()
+    print("[statistics for Sunflower]")
+    sunflower.show_stats()
 
     print()
 
     print("=== Anonymous")
     anonymous = Plant.create_anonymous()
     anonymous.show()
+    print("[statistics for Unknown plant]")
+    anonymous.show_stats()
 
 
 if __name__ == "__main__":
