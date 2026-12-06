@@ -198,7 +198,7 @@ class Vegetable(Plant):
 
     def age(self, days: int = 1) -> None:
         super().age(days)
-        self._nutritional_value += 0.5
+        self._nutritional_value += 0.5 * days
 
 
 class Seed(Flower):
@@ -224,6 +224,10 @@ class Seed(Flower):
         print(f"Seeds: {self._seeds}")
 
 
+def display_stats(plant: Plant) -> None:
+    plant.show_stats()
+
+
 def main() -> None:
     print("=== Garden statistics ===")
 
@@ -239,13 +243,13 @@ def main() -> None:
     rose = Flower("Rose", 15.0, 10, 8.0, "red")
     rose.show()
     print("[statistics for Rose]")
-    rose.show_stats()
+    display_stats(rose)
     print("[asking the rose to grow and bloom]")
     rose.grow()
     rose.bloom()
     rose.show()
     print("[statistics for Rose]")
-    rose.show_stats()
+    display_stats(rose)
 
     print()
 
@@ -253,11 +257,11 @@ def main() -> None:
     oak = Tree("Oak", 200.0, 365, 0.2, 5.0)
     oak.show()
     print("[statistics for Oak]")
-    oak.show_stats()
+    display_stats(oak)
     print("[asking the oak to produce shade]")
     oak.produce_shade()
     print("[statistics for Oak]")
-    oak.show_stats()
+    display_stats(oak)
 
     print()
 
@@ -270,7 +274,7 @@ def main() -> None:
     sunflower.bloom()
     sunflower.show()
     print("[statistics for Sunflower]")
-    sunflower.show_stats()
+    display_stats(sunflower)
 
     print()
 
@@ -278,7 +282,7 @@ def main() -> None:
     anonymous = Plant.create_anonymous()
     anonymous.show()
     print("[statistics for Unknown plant]")
-    anonymous.show_stats()
+    display_stats(anonymous)
 
 
 if __name__ == "__main__":
